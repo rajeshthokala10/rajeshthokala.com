@@ -97,10 +97,10 @@
           </div>
           <figcaption>
             <p class="card__label">Now building</p>
-            <a class="now" href="https://storyley.ai" rel="noopener">
+            <div class="now">
               <span class="badge badge--live">Live</span>
-              <span><b>Storyley.AI</b> Personalised children's stories, illustrated and narrated</span>
-            </a>
+              <span><b>KidsStories</b> Personalised children's stories, illustrated and narrated</span>
+            </div>
             <a class="now" href="https://huggingface.co/RajeshThokala/telugu-kids-story-gemma3-4b" rel="noopener">
               <span class="badge">Released</span>
               <span><b>TeluguSLM</b> A Gemma 3 model that tells children's stories in Telugu</span>
@@ -269,7 +269,7 @@
         <div class="feature">
           <div class="feature__text">
             <span class="badge badge--live">Live in production</span>
-            <h3>Storyley.AI</h3>
+            <h3>KidsStories</h3>
             <p>A parent or teacher picks a child, a theme and a voice. The platform writes a safe, age-appropriate story, illustrates it and narrates it, optionally in a family member's cloned voice.</p>
             <ul class="bullets">
               <li><b>Architecture:</b> FastAPI microservices for users, stories, safety, language models, voices and pictures, behind a Next.js web app (with its own API layer) and an Expo mobile app.</li>
@@ -278,7 +278,6 @@
               <li><b>Voice:</b> text to speech and voice cloning on GPU (RunPod), with consent and retention rules for voice samples.</li>
               <li><b>Operations:</b> Postgres, MongoDB and Redis; CI/CD to Railway; request IDs traced across services; Prometheus metrics, OpenTelemetry spans and logs with personal data redacted.</li>
             </ul>
-            <a class="link" href="https://storyley.ai" rel="noopener">Visit storyley.ai <span aria-hidden="true">→</span></a>
           </div>
           <div class="flow">
             <p class="flow__title">How a story is made</p>

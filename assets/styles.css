@@ -442,3 +442,5 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .direct span { font-size: 16px; word-break: normal; overflow-wrap: anywhere; }
   .prose { font-size: 17px; }
 }
+
+div.now:hover { background: none; color: rgba(226, 236, 252, .75); }

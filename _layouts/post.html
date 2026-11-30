@@ -1,0 +1,43 @@
+---
+layout: base
+---
+{% assign words = content | strip_html | number_of_words %}
+{% assign minutes = words | divided_by: 200 | plus: 1 %}
+<article class="post">
+  <header class="page-hero page-hero--post">
+    <div class="hero__grid" aria-hidden="true"></div>
+    <div class="wrap--narrow page-hero__inner">
+      <a class="back" href="/blog/"><span aria-hidden="true">←</span> All posts</a>
+      <h1>{{ page.title }}</h1>
+      {% if page.description %}<p class="page-hero__lead">{{ page.description }}</p>{% endif %}
+      <p class="post__meta">
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>
+        <span aria-hidden="true">·</span> {{ minutes }} min read
+        {% for tag in page.tags %}<span class="post__tag">{{ tag }}</span>{% endfor %}
+      </p>
+    </div>
+  </header>
+
+  <div class="wrap wrap--narrow">
+    <div class="prose">
+      {{ content }}
+    </div>
+
+    <aside class="post__author">
+      <img src="/assets/rajesh-thokala-96.jpg" width="56" height="56" alt="">
+      <div>
+        <p class="post__author-name">Rajesh Thokala</p>
+        <p>AI full stack engineer in Bangalore. I build agentic AI, RAG and fine-tuned language models in production.
+          <a href="https://www.linkedin.com/in/rajeshthokala/" rel="noopener">LinkedIn</a> ·
+          <a href="https://x.com/ImRajeshThokala" rel="noopener">X</a></p>
+      </div>
+    </aside>
+
+    {% if page.previous or page.next %}
+    <nav class="post__nav" aria-label="More posts">
+      {% if page.previous %}<a href="{{ page.previous.url }}"><small>Older</small>{{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+      {% if page.next %}<a class="post__nav-next" href="{{ page.next.url }}"><small>Newer</small>{{ page.next.title }}</a>{% endif %}
+    </nav>
+    {% endif %}
+  </div>
+</article>

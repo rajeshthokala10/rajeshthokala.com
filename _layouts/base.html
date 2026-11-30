@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1a36">
+  {% seo %}
+  {% feed_meta %}
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body class="page-blog">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="wrap nav__inner">
+      <a class="brand" href="/" aria-label="Rajesh Thokala, home">
+        <img class="brand__photo" src="/assets/rajesh-thokala-96.jpg" width="40" height="40" alt="">
+        <span class="brand__name">Rajesh Thokala</span>
+      </a>
+      <button class="nav__toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+      <nav id="nav-links" class="nav__links" aria-label="Sections">
+        <a href="/#experience">Experience</a>
+        <a href="/#leadership">Leadership</a>
+        <a href="/#projects">Projects</a>
+        <a href="/#stack">Skills</a>
+        <a href="/blog/" class="is-active" aria-current="page">Blog</a>
+        <a class="nav__cta" href="/#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    {{ content }}
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p>© {{ site.time | date: "%Y" }} Rajesh Thokala · Bangalore, India</p>
+      <nav class="footer__links" aria-label="Footer"><a href="/">Home</a><a href="/blog/feed.xml">RSS</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></nav>
+    </div>
+  </footer>
+
+  <script src="/assets/main.js" defer></script>
+</body>
+</html>

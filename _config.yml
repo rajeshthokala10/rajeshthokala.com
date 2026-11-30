@@ -1,0 +1,49 @@
+# rajeshthokala.com. GitHub Pages builds this with Jekyll on every push to main.
+# The home page (index.html) has no front matter, so Jekyll copies it unchanged; only the blog uses Jekyll.
+title: Rajesh Thokala
+description: Notes on AI engineering, agentic systems, small language models and software architecture.
+url: https://rajeshthokala.com
+author:
+  name: Rajesh Thokala
+  twitter: ImRajeshThokala
+twitter:
+  username: ImRajeshThokala
+social:
+  name: Rajesh Thokala
+  links:
+    - https://github.com/rajeshthokala10
+    - https://www.linkedin.com/in/rajeshthokala/
+    - https://x.com/ImRajeshThokala
+    - https://huggingface.co/RajeshThokala
+
+permalink: /blog/:year/:month/:title/
+timezone: Asia/Kolkata
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  hard_wrap: false
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+feed:
+  path: blog/feed.xml
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/og-card.png
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - BLOG.md
+  - README.md

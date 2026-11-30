@@ -240,7 +240,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; }
 .tags li { font-size: 13.5px; color: var(--sky-200); border: 1px solid rgba(186, 230, 253, .25); background: rgba(255, 255, 255, .04); padding: 6px 12px; border-radius: 999px; }
 
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
 .card {
   display: flex; flex-direction: column; gap: 12px; padding: 28px; background: var(--card); border: 1px solid var(--line);
   border-radius: var(--radius); box-shadow: var(--shadow); transition: transform .25s, box-shadow .25s, border-color .25s;

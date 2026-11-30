@@ -1,0 +1,53 @@
+---
+layout: base
+title: Blog
+description: Notes on AI engineering, agentic systems, small language models and software architecture, by Rajesh Thokala.
+---
+<section class="page-hero">
+  <div class="hero__grid" aria-hidden="true"></div>
+  <div class="wrap page-hero__inner">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Insights</p>
+    <h1>Blog</h1>
+    <p class="page-hero__lead">Notes from building AI products: small language models and fine-tuning, agentic AI and orchestration, RAG, and the system design behind them.</p>
+  </div>
+</section>
+
+<section class="section section--blog">
+  <div class="wrap">
+    {% if site.posts.size > 0 %}
+    <ol class="posts">
+      {% for post in site.posts %}
+      {% assign words = post.content | strip_html | number_of_words %}
+      <li>
+        <a class="post-card" href="{{ post.url }}">
+          <p class="post__meta">
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %B %Y" }}</time>
+            <span aria-hidden="true">·</span> {{ words | divided_by: 200 | plus: 1 }} min read
+          </p>
+          <h2>{{ post.title }}</h2>
+          <p>{{ post.description | default: post.excerpt | strip_html | truncate: 220 }}</p>
+          {% if post.tags.size > 0 %}<p class="post-card__tags">{% for tag in post.tags %}<span class="post__tag">{{ tag }}</span>{% endfor %}</p>{% endif %}
+          <span class="link">Read <span aria-hidden="true">→</span></span>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+    {% else %}
+    <div class="soon">
+      <div>
+        <span class="badge">Coming soon</span>
+        <h2>The first posts are on their way</h2>
+        <p>I'll write here about what works, and what doesn't, when AI meets production. Topics I'll cover:</p>
+      </div>
+      <ul class="soon__topics">
+        <li><b>Small language models</b>Fine-tuning compact models, and when they beat a large one</li>
+        <li><b>Agentic AI</b>Multi-agent orchestration, tools and human-in-the-loop</li>
+        <li><b>RAG in production</b>Hybrid retrieval, reranking and knowledge graphs</li>
+        <li><b>Agentic SDLC</b>AI agents across design, code, review and release</li>
+        <li><b>System design for AI</b>Cost, latency, evaluation and safety gates</li>
+      </ul>
+      <p class="soon__follow">Follow along on <a href="https://www.linkedin.com/in/rajeshthokala/" rel="noopener">LinkedIn</a> or <a href="https://x.com/ImRajeshThokala" rel="noopener">X</a>, or subscribe to the <a href="/blog/feed.xml">RSS feed</a>.</p>
+    </div>
+    {% endif %}
+  </div>
+</section>

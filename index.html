@@ -137,7 +137,13 @@
               <p class="job__role">Vice President</p>
             </div>
             <div class="job__body">
-              <p>AI full stack engineering: agentic AI, hybrid RAG and small language model fine-tuning.</p>
+              <p>AI full stack engineering across the model, data, API and UI layers, focused on three areas:</p>
+              <ul class="bullets">
+                <li><b>Agentic AI:</b> agent workflows that plan, call tools and hand off to people where a decision needs one.</li>
+                <li><b>Hybrid RAG:</b> retrieval that combines dense and keyword search for grounded, cited answers.</li>
+                <li><b>Small language model fine-tuning:</b> adapting compact models to domain tasks where they beat a general model on cost and latency.</li>
+              </ul>
+              <ul class="job__stack" aria-label="Technologies"><li>Agentic AI</li><li>Hybrid RAG</li><li>SLM fine-tuning</li><li>LLMs</li></ul>
             </div>
           </li>
 
@@ -153,13 +159,16 @@
                 <li><b>100K+</b> documents searched</li>
               </ul>
               <ul class="bullets">
-                <li>Owned the architecture and roadmap of a production generative AI knowledge assistant for consumer banking risk, leading a team of 8.</li>
-                <li>Built its multi-agent system on LangGraph: planner, retriever, reasoner, validator and executor agents with human-in-the-loop checkpoints.</li>
-                <li>Engineered hybrid RAG (dense search on Qdrant, BM25, rank fusion, reranking) and a knowledge graph of 1.2M+ entities for multi-hop reasoning.</li>
-                <li>Fine-tuned Llama 3 and embedding models with LoRA and QLoRA, and routed work between small, fine-tuned and frontier models.</li>
-                <li>Cut monthly inference and storage costs by about 30% while usage roughly tripled; mentored 6+ engineers.</li>
-                <li>Earlier, moved legacy risk workflows to Camunda BPMN and split a monolith into microservices on Kubernetes.</li>
+                <li><b>Architecture and roadmap:</b> owned the design of a production generative AI knowledge assistant for consumer banking risk, leading a team of 8.</li>
+                <li><b>Multi-agent orchestration:</b> a LangGraph graph of planner, retriever, reasoner, validator and executor agents, with human-in-the-loop checkpoints before an answer is acted on.</li>
+                <li><b>Hybrid retrieval:</b> dense vector search on Qdrant combined with BM25 keyword search, merged by rank fusion and reordered by a reranker.</li>
+                <li><b>Knowledge graph:</b> 1.2M+ entities and their relations, so the agents can answer multi-hop questions that a single retrieved passage cannot.</li>
+                <li><b>Models:</b> fine-tuned Llama 3 and embedding models with LoRA and QLoRA, and routed each request to a small, fine-tuned or frontier model by task.</li>
+                <li><b>Cost and scale:</b> cut monthly inference and storage costs by about 30% while usage roughly tripled; mentored 6+ engineers.</li>
+                <li><b>Platform:</b> earlier, moved legacy risk workflows to Camunda BPMN and split a monolith into microservices on Kubernetes.</li>
               </ul>
+              <ul class="job__stack" aria-label="Technologies"><li>LangGraph</li><li>Multi-agent</li><li>Qdrant</li><li>BM25</li><li>Rank fusion</li><li>Reranking</li><li>Knowledge graph</li><li>Llama 3</li><li>LoRA / QLoRA</li><li>Model routing</li><li>Camunda BPMN</li><li>Kubernetes</li></ul>
+
             </div>
           </li>
 
@@ -170,9 +179,12 @@
             </div>
             <div class="job__body">
               <ul class="bullets">
-                <li>Built Spring Boot microservices for a payments application on Azure and OpenShift.</li>
-                <li>Extracted APIs from a monolith and improved production performance by about 10% through caching and connection-leak fixes.</li>
+                <li><b>Payments microservices:</b> built Spring Boot services for a payments application, deployed on Azure and OpenShift.</li>
+                <li><b>Monolith to APIs:</b> extracted APIs from a monolith into independently deployable services.</li>
+                <li><b>Performance:</b> about 10% faster in production through caching and fixing connection leaks.</li>
               </ul>
+              <ul class="job__stack" aria-label="Technologies"><li>Java</li><li>Spring Boot</li><li>Microservices</li><li>REST APIs</li><li>Caching</li><li>Azure</li><li>OpenShift</li></ul>
+
             </div>
           </li>
 
@@ -183,9 +195,12 @@
             </div>
             <div class="job__body">
               <ul class="bullets">
-                <li>Led a team of 7 building procure-to-pay microservices for Cisco.</li>
-                <li>Integrated SAP Ariba with Oracle Apps and deployed to OpenShift with Jenkins and uDeploy.</li>
+                <li><b>Tech lead:</b> led a team of 7 building procure-to-pay microservices for Cisco.</li>
+                <li><b>Enterprise integration:</b> connected SAP Ariba with Oracle Apps across the purchase-to-payment flow.</li>
+                <li><b>Delivery:</b> CI/CD to OpenShift with Jenkins and uDeploy.</li>
               </ul>
+              <ul class="job__stack" aria-label="Technologies"><li>Microservices</li><li>SAP Ariba</li><li>Oracle Apps</li><li>OpenShift</li><li>Jenkins</li><li>uDeploy</li><li>CI/CD</li></ul>
+
             </div>
           </li>
         </ol>
@@ -258,9 +273,11 @@
             <h3>Storyley.AI</h3>
             <p>A parent or teacher picks a child, a theme and a voice. The platform writes a safe, age-appropriate story, illustrates it and narrates it, optionally in a family member's cloned voice.</p>
             <ul class="bullets">
-              <li><b>Microservices:</b> FastAPI services for users, stories, voices, pictures and safety, with a Next.js web app and an Expo mobile app.</li>
-              <li><b>AI:</b> LLM story generation, a fail-closed child-safety gate on every field, an evaluation harness, TTS and voice cloning on GPU.</li>
-              <li><b>Data and ops:</b> Postgres, MongoDB and Redis; CI/CD to Railway, health checks, redacted structured logs, Prometheus and OpenTelemetry signals.</li>
+              <li><b>Architecture:</b> FastAPI microservices for users, stories, safety, language models, voices and pictures, behind a Next.js web app (with its own API layer) and an Expo mobile app.</li>
+              <li><b>Security:</b> JWT authentication that fails closed, ownership checks on every child, story and voice, and Redis rate limits and plan quotas on the endpoints that spend model or GPU time.</li>
+              <li><b>AI pipeline:</b> LLM story generation, a child-safety gate that checks every field and blocks on doubt, an evaluation harness with a golden set, and a fine-tuned Telugu model being wired in for Telugu stories.</li>
+              <li><b>Voice:</b> text to speech and voice cloning on GPU (RunPod), with consent and retention rules for voice samples.</li>
+              <li><b>Operations:</b> Postgres, MongoDB and Redis; CI/CD to Railway; request IDs traced across services; Prometheus metrics, OpenTelemetry spans and logs with personal data redacted.</li>
             </ul>
             <a class="link" href="https://storyley.ai" rel="noopener">Visit storyley.ai <span aria-hidden="true">→</span></a>
           </div>
@@ -279,14 +296,35 @@
           </div>
         </div>
 
-        <div class="cards">
-          <article class="card">
-            <span class="badge">Fine-tuning</span>
+        <div class="feature feature--light">
+          <div class="feature__text">
+            <span class="badge">Released on Hugging Face</span>
             <h3>TeluguSLM</h3>
-            <p>A small language model that tells children's stories in natural Telugu for ages 3 to 10. Gemma 3 4B fine-tuned with QLoRA on MLX, trained on reviewed retellings of public-domain Telugu texts, with evaluation and safety gates.</p>
-            <p class="card__tech">Gemma 3 · QLoRA · MLX · llama.cpp</p>
+            <p>A small language model that tells children's stories in natural, spoken Telugu for ages 3 to 10, in the length a parent picks: 2, 5 or 10 minutes.</p>
+            <ul class="bullets">
+              <li><b>Model:</b> Gemma 3 4B, 4-bit, fine-tuned with QLoRA on Apple Silicon (MLX): rank-8 adapters on the top 16 of 34 layers, loss on the story only. The adapter is about 0.15% of the model's weights.</li>
+              <li><b>Data pipeline:</b> public-domain sources (Telugu Wikisource, Project Gutenberg) retold by a teacher model, checked by a judge model and native readers, scored for spoken versus bookish Telugu, and balanced by story length.</li>
+              <li><b>Evaluation and release:</b> 72 fixed test requests; a new version ships only if it beats the live one. The current release gets 65% of stories fully right, against 0% for the untouched base model.</li>
+              <li><b>Serving:</b> merged and quantised to GGUF (Q4_K_M) for llama.cpp, with a model card generated from the measured results.</li>
+            </ul>
             <a class="link" href="https://huggingface.co/RajeshThokala/telugu-kids-story-gemma3-4b" rel="noopener">Model on Hugging Face <span aria-hidden="true">→</span></a>
-          </article>
+          </div>
+          <div class="flow">
+            <p class="flow__title">From source text to model</p>
+            <ol class="flow__steps">
+              <li><span>1</span><div><b>Sources</b>Public-domain texts, licence recorded per story</div></li>
+              <li><span>2</span><div><b>Retell</b>A teacher model writes child-sized versions</div></li>
+              <li><span>3</span><div><b>Review</b>A judge model, then native readers</div></li>
+              <li><span>4</span><div><b>Train</b>QLoRA on MLX; best checkpoint by validation loss</div></li>
+              <li><span>5</span><div><b>Gate and ship</b>Must beat the live model; GGUF to Hugging Face</div></li>
+            </ol>
+            <ul class="tags" aria-label="Technologies">
+              <li>Gemma 3</li><li>QLoRA</li><li>MLX</li><li>llama.cpp</li><li>GGUF</li><li>Hugging Face</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cards">
           <article class="card">
             <span class="badge">RAG</span>
             <h3>Assembly_KB</h3>

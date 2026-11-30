@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rajesh Thokala · AI Full Stack Engineer</title>
-  <meta name="description" content="Rajesh Thokala, AI full stack engineer in Bangalore with 13+ years of experience. Production RAG, agentic AI and fine-tuned language models, from the model and data to the API, the UI and the cloud.">
+  <meta name="description" content="Rajesh Thokala, AI full stack engineer in Bangalore with 13+ years of experience. Production RAG, agentic AI and fine-tuned language models; system design, team leadership, AWS, Azure and CI/CD.">
   <meta name="author" content="Rajesh Thokala">
   <link rel="canonical" href="https://rajeshthokala.com/">
   <meta name="theme-color" content="#0a1a36">
@@ -32,6 +32,7 @@
     "url": "https://rajeshthokala.com/",
     "image": "https://rajeshthokala.com/assets/rajesh-thokala.jpg",
     "jobTitle": "AI Full Stack Engineer",
+    "knowsAbout": ["Generative AI", "Retrieval-augmented generation", "Agentic AI", "LLM fine-tuning", "System design", "Microservices", "AWS", "Azure", "CI/CD", "Technical leadership"],
     "address": {"@type": "PostalAddress", "addressLocality": "Bangalore", "addressCountry": "IN"},
     "alumniOf": ["IIIT Hyderabad", "Sri Venkateswara University"],
     "sameAs": [
@@ -57,8 +58,9 @@
       </button>
       <nav id="nav-links" class="nav__links" aria-label="Sections">
         <a href="#experience">Experience</a>
+        <a href="#leadership">Leadership</a>
         <a href="#projects">Projects</a>
-        <a href="#stack">Stack</a>
+        <a href="#stack">Skills</a>
         <a href="#education">Education</a>
         <a class="nav__cta" href="#contact">Contact</a>
       </nav>
@@ -87,7 +89,7 @@
             <li><b>Data</b>Qdrant, Postgres, MongoDB, Redis</li>
             <li><b>API</b>Python, FastAPI, Java, Spring Boot</li>
             <li><b>UI</b>Next.js, React, TypeScript</li>
-            <li><b>Cloud</b>Docker, Azure, Railway, Terraform</li>
+            <li><b>Cloud</b>AWS, Azure, Docker, Kubernetes, CI/CD</li>
           </ul>
         </div>
         <figure class="hero__card">
@@ -190,11 +192,62 @@
       </div>
     </section>
 
-    <!-- Projects -->
-    <section class="section section--tint" id="projects">
+    <!-- Leadership and system design -->
+    <section class="section section--tint" id="leadership">
       <div class="wrap">
         <header class="section__head">
-          <p class="kicker">02 · Projects</p>
+          <p class="kicker">02 · Leadership and system design</p>
+          <h2>How I lead and design systems</h2>
+          <p class="section__lead">I own systems from the architecture decision to the production run, and I build the teams that run them.</p>
+        </header>
+
+        <div class="pillars">
+          <article class="pillar">
+            <div class="pillar__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="8.5" r="2.5"/><path d="M16 14.2c2.9.2 5 2.5 5 5.8"/></svg>
+            </div>
+            <h3>Leadership</h3>
+            <ul class="bullets">
+              <li><b>Architecture and roadmap owner</b> for a production generative AI assistant used by 2,500+ risk analysts.</li>
+              <li><b>Led engineering teams</b> of 8 at JPMorgan Chase and 7 at Accenture, from design through delivery.</li>
+              <li><b>Mentored 6+ engineers</b> on agentic AI, RAG and production engineering practice.</li>
+              <li><b>Cost and value:</b> cut inference and storage costs by about 30% while usage roughly tripled.</li>
+            </ul>
+          </article>
+
+          <article class="pillar">
+            <div class="pillar__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="8.5" y="16" width="7" height="5" rx="1.5"/><path d="M6.5 8v3.5h11V8M12 11.5V16"/></svg>
+            </div>
+            <h3>System design</h3>
+            <ul class="bullets">
+              <li><b>Microservices:</b> split monoliths into services on Kubernetes and OpenShift; hands-on with service discovery, API gateways, central config and circuit breakers in Spring Cloud.</li>
+              <li><b>AI systems:</b> multi-agent orchestration with human-in-the-loop checkpoints, hybrid RAG with rank fusion and reranking, and model routing between small, fine-tuned and frontier models.</li>
+              <li><b>Data at scale:</b> 100K+ documents searched, a 1.2M+ entity knowledge graph, ~15K queries a day.</li>
+              <li><b>Reliability:</b> caching, connection-leak fixes, health checks, structured logs and fail-closed safety gates.</li>
+            </ul>
+          </article>
+
+          <article class="pillar">
+            <div class="pillar__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7"/><path d="M20 4v4.7h-4.7"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.3"/><path d="M4 20v-4.7h4.7"/></svg>
+            </div>
+            <h3>Cloud and CI/CD</h3>
+            <ul class="bullets">
+              <li><b>Cloud:</b> AWS and Azure, containers on Docker, Kubernetes and OpenShift, infrastructure as code with Terraform.</li>
+              <li><b>CI/CD:</b> pipelines on GitHub Actions, Jenkins and uDeploy, with automated tests and checks before a release.</li>
+              <li><b>Shipping AI safely:</b> evaluation harnesses and release gates for models, so a new version goes out only when it measures better.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section" id="projects">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="kicker">03 · Projects</p>
           <h2>What I build outside work</h2>
           <p class="section__lead">Products and experiments, from a platform live in production to fine-tuned models. Some live in private repositories; the public ones are linked.</p>
         </header>
@@ -291,11 +344,11 @@
     </section>
 
     <!-- Stack -->
-    <section class="section" id="stack">
+    <section class="section section--tint" id="stack">
       <div class="wrap">
         <header class="section__head">
-          <p class="kicker">03 · Stack</p>
-          <h2>Tools I work with</h2>
+          <p class="kicker">04 · Skills</p>
+          <h2>Skills and tools</h2>
         </header>
         <div class="stack">
           <div class="stack__group">
@@ -311,18 +364,34 @@
             <ul class="chips"><li>Next.js</li><li>React</li><li>TypeScript</li><li>Tailwind</li><li>Expo</li></ul>
           </div>
           <div class="stack__group">
-            <h3>Data and cloud</h3>
-            <ul class="chips"><li>PostgreSQL</li><li>Oracle</li><li>MySQL</li><li>MongoDB</li><li>Redis</li><li>Docker</li><li>Kubernetes</li><li>Azure</li><li>Railway</li><li>GitHub Actions</li><li>Terraform</li></ul>
+            <h3>System design</h3>
+            <ul class="chips"><li>Microservices</li><li>API gateway</li><li>Service discovery</li><li>Circuit breakers</li><li>Caching</li><li>Multi-agent systems</li><li>Hybrid RAG</li><li>Model routing</li><li>Monolith decomposition</li></ul>
+          </div>
+          <div class="stack__group">
+            <h3>Data</h3>
+            <ul class="chips"><li>PostgreSQL</li><li>Oracle</li><li>MySQL</li><li>MongoDB</li><li>Redis</li><li>Qdrant</li><li>Knowledge graphs</li></ul>
+          </div>
+          <div class="stack__group">
+            <h3>Cloud</h3>
+            <ul class="chips"><li>AWS</li><li>Azure</li><li>Docker</li><li>Kubernetes</li><li>OpenShift</li><li>Terraform</li><li>Railway</li></ul>
+          </div>
+          <div class="stack__group">
+            <h3>CI/CD</h3>
+            <ul class="chips"><li>GitHub Actions</li><li>Jenkins</li><li>uDeploy</li><li>Automated testing</li><li>Release quality gates</li></ul>
+          </div>
+          <div class="stack__group">
+            <h3>Leadership</h3>
+            <ul class="chips"><li>Architecture ownership</li><li>Technical roadmaps</li><li>Team leadership</li><li>Mentoring</li><li>Cost optimisation</li></ul>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Education -->
-    <section class="section section--tint" id="education">
+    <section class="section" id="education">
       <div class="wrap">
         <header class="section__head">
-          <p class="kicker">04 · Education</p>
+          <p class="kicker">05 · Education</p>
           <h2>Education and credentials</h2>
         </header>
         <div class="edu">
@@ -344,7 +413,7 @@
     <section class="contact" id="contact">
       <div class="wrap contact__inner">
         <div>
-          <p class="kicker kicker--light">05 · Contact</p>
+          <p class="kicker kicker--light">06 · Contact</p>
           <h2>Let's talk</h2>
           <p>I'm happy to talk about AI products, RAG and agentic systems, and about building them for production.</p>
         </div>

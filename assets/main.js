@@ -36,7 +36,7 @@
     sections.forEach((s) => spy.observe(s));
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const items = document.querySelectorAll(".section__head, .job, .feature, .card, .roots, .stack__group, .edu__item, .stats__inner");
+    const items = document.querySelectorAll(".section__head, .job, .pillar, .feature, .card, .roots, .stack__group, .edu__item, .stats__inner");
     if (!reduce) {
       // Only what is still below the fold fades in; what is already on screen never flickers.
       const below = [...items].filter((el) => el.getBoundingClientRect().top > window.innerHeight);

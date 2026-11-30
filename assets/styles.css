@@ -287,6 +287,16 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .contact h2 { color: #fff; }
 .contact p { color: rgba(226, 236, 252, .8); font-size: 18.5px; margin-top: 16px; max-width: 460px; }
 .contact p.kicker { font-size: 13px; color: var(--sky-400); margin: 0 0 14px; }
+.direct { display: grid; gap: 12px; margin-top: 28px; max-width: 460px; }
+.direct a {
+  display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-radius: 14px; color: #fff;
+  background: linear-gradient(135deg, rgba(37, 99, 235, .35), rgba(56, 189, 248, .18)); border: 1px solid rgba(56, 189, 248, .35);
+  transition: transform .2s, border-color .2s, background .2s;
+}
+.direct a:hover { color: #fff; transform: translateY(-2px); border-color: var(--sky-400); background: linear-gradient(135deg, rgba(37, 99, 235, .5), rgba(56, 189, 248, .25)); }
+.direct svg { flex: none; color: var(--sky-200); }
+.direct span { display: flex; flex-direction: column; font-family: var(--display); font-weight: 700; font-size: 18px; word-break: break-all; }
+.direct small { font-family: var(--mono); font-weight: 500; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--sky-400); }
 .socials { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .socials a {
   display: flex; flex-direction: column; gap: 2px; padding: 20px 22px; border-radius: 14px; color: #fff;
@@ -428,5 +438,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .stat__num { font-size: 28px; }
   .footer__inner { flex-direction: column; justify-content: center; gap: 6px; height: auto; padding: 22px 0; }
   .soon, .post-card { padding: 24px; }
+  .direct a { padding: 14px 16px; gap: 12px; }
+  .direct span { font-size: 16px; word-break: normal; overflow-wrap: anywhere; }
   .prose { font-size: 17px; }
 }

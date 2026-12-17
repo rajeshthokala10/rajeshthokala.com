@@ -1,43 +1,78 @@
 ---
 layout: base
 ---
-{% assign words = content | strip_html | number_of_words %}
-{% assign minutes = words | divided_by: 200 | plus: 1 %}
-<article class="post">
-  <header class="page-hero page-hero--post">
-    <div class="hero__grid" aria-hidden="true"></div>
-    <div class="wrap--narrow page-hero__inner">
-      <a class="back" href="/blog/"><span aria-hidden="true">←</span> All posts</a>
-      <h1>{{ page.title }}</h1>
-      {% if page.description %}<p class="page-hero__lead">{{ page.description }}</p>{% endif %}
-      <p class="post__meta">
-        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>
-        <span aria-hidden="true">·</span> {{ minutes }} min read
-        {% for tag in page.tags %}<span class="post__tag">{{ tag }}</span>{% endfor %}
-      </p>
+{%- assign post_topic = site.topics | where: "slug", page.topic | first -%}
+{%- capture share_url %}{{ page.url | absolute_url }}{% endcapture -%}
+<div class="progress" aria-hidden="true"><span></span></div>
+<article class="article">
+  <header class="article__head wrap--read">
+    <p class="article__crumbs">
+      <a href="/blog/">Blog</a>
+      {%- if post_topic %}<span aria-hidden="true">/</span><a class="kicker" href="{{ post_topic.url }}">{{ post_topic.title }}</a>{% endif %}
+    </p>
+    <h1 class="article__title">{{ page.title }}</h1>
+    {% if page.description %}<p class="article__dek">{{ page.description }}</p>{% endif %}
+    <div class="byline">
+      <img src="/assets/rajesh-thokala-96.jpg" width="44" height="44" alt="">
+      <div>
+        <p class="byline__name">Rajesh Thokala</p>
+        <p class="byline__meta">
+          <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>
+          <span aria-hidden="true">·</span> {% include reading-time.html content=content %} min read
+        </p>
+      </div>
     </div>
   </header>
 
-  <div class="wrap wrap--narrow">
-    <div class="prose">
-      {{ content }}
+  {% if page.cover %}
+  <figure class="article__cover wrap--wide">
+    <img src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt | default: '' }}">
+    {% if page.cover_caption %}<figcaption>{{ page.cover_caption }}</figcaption>{% endif %}
+  </figure>
+  {% endif %}
+
+  <div class="prose wrap--read">
+    {{ content }}
+  </div>
+
+  <footer class="article__foot wrap--read">
+    {% if page.tags.size > 0 %}
+    <p class="article__tags">{% for tag in page.tags %}<span class="tag">{{ tag }}</span>{% endfor %}</p>
+    {% endif %}
+
+    <div class="share">
+      <span class="share__label">Share this</span>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url | uri_escape }}" rel="noopener" target="_blank">LinkedIn</a>
+      <a href="https://x.com/intent/post?url={{ share_url | uri_escape }}&amp;text={{ page.title | uri_escape }}" rel="noopener" target="_blank">X</a>
+      <button type="button" class="share__copy" data-url="{{ share_url }}">Copy link</button>
     </div>
 
-    <aside class="post__author">
-      <img src="/assets/rajesh-thokala-96.jpg" width="56" height="56" alt="">
+    <aside class="author">
+      <img src="/assets/rajesh-thokala-96.jpg" width="64" height="64" alt="">
       <div>
-        <p class="post__author-name">Rajesh Thokala</p>
-        <p>AI full stack engineer in Bangalore. I build agentic AI, RAG and fine-tuned language models in production.
+        <p class="author__name">Written by Rajesh Thokala</p>
+        <p>AI full stack engineer in Bangalore. I write about technology, leadership, career and the experiences in between.
           <a href="https://www.linkedin.com/in/rajeshthokala/" rel="noopener">LinkedIn</a> ·
-          <a href="https://x.com/ImRajeshThokala" rel="noopener">X</a></p>
+          <a href="https://x.com/ImRajeshThokala" rel="noopener">X</a> ·
+          <a href="/blog/feed.xml">RSS</a></p>
       </div>
     </aside>
+  </footer>
 
-    {% if page.previous or page.next %}
-    <nav class="post__nav" aria-label="More posts">
-      {% if page.previous %}<a href="{{ page.previous.url }}"><small>Older</small>{{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
-      {% if page.next %}<a class="post__nav-next" href="{{ page.next.url }}"><small>Newer</small>{{ page.next.title }}</a>{% endif %}
-    </nav>
-    {% endif %}
-  </div>
+  {%- if post_topic -%}
+    {%- assign related = site.posts | where: "topic", page.topic | where_exp: "p", "p.url != page.url" -%}
+  {%- endif -%}
+  {% if related and related.size > 0 %}
+  <section class="related wrap--read" aria-label="More in {{ post_topic.title }}">
+    <h2 class="list-label">More in {{ post_topic.title }}</h2>
+    <div class="entries">
+      {% for post in related limit: 3 %}{% include post-entry.html post=post %}{% endfor %}
+    </div>
+  </section>
+  {% elsif page.previous or page.next %}
+  <nav class="post-nav wrap--read" aria-label="More posts">
+    {% if page.previous %}<a href="{{ page.previous.url }}"><small>Older</small>{{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+    {% if page.next %}<a class="post-nav__next" href="{{ page.next.url }}"><small>Newer</small>{{ page.next.title }}</a>{% endif %}
+  </nav>
+  {% endif %}
 </article>

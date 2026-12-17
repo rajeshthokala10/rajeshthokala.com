@@ -1,0 +1,14 @@
+{%- comment -%}
+  The row of topic tabs. Pass active="all" on the blog's home page, or the topic's file name (its slug) on a topic page.
+  Tabs come from the files in _topics/, in their "order".
+{%- endcomment -%}
+{%- assign tab_topics = site.topics | sort: "order" -%}
+<nav class="tabs" aria-label="Topics">
+  <div class="wrap tabs__inner">
+    <a class="tab{% if include.active == 'all' %} is-active{% endif %}" href="/blog/"{% if include.active == 'all' %} aria-current="page"{% endif %}>All writing</a>
+    {%- for t in tab_topics %}
+    {%- assign tab_count = site.posts | where: "topic", t.slug | size %}
+    <a class="tab{% if include.active == t.slug %} is-active{% endif %}" href="{{ t.url }}"{% if include.active == t.slug %} aria-current="page"{% endif %}>{{ t.title }}{% if tab_count > 0 %}<span class="tab__count">{{ tab_count }}</span>{% endif %}</a>
+    {%- endfor %}
+  </div>
+</nav>

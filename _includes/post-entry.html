@@ -1,0 +1,17 @@
+{%- comment -%} One post in a list. Pass post=, and featured=true for the large lead story. {%- endcomment -%}
+{%- assign e = include.post -%}
+{%- assign e_topic = site.topics | where: "slug", e.topic | first -%}
+<article class="entry{% if include.featured %} entry--featured{% endif %}">
+  {%- if include.featured and e.cover %}
+  <img class="entry__cover" src="{{ e.cover | relative_url }}" alt="{{ e.cover_alt | default: '' }}" loading="lazy">
+  {%- endif %}
+  <div class="entry__body">
+    {%- if e_topic %}<a class="kicker" href="{{ e_topic.url }}">{{ e_topic.title }}</a>{% endif %}
+    <h2 class="entry__title"><a href="{{ e.url }}">{{ e.title }}</a></h2>
+    <p class="entry__dek">{{ e.description | default: e.excerpt | strip_html | truncate: 240 }}</p>
+    <p class="entry__meta">
+      <time datetime="{{ e.date | date_to_xmlschema }}">{{ e.date | date: "%-d %B %Y" }}</time>
+      <span aria-hidden="true">·</span> {% include reading-time.html content=e.content %} min read
+    </p>
+  </div>
+</article>

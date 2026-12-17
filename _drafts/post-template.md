@@ -1,23 +1,30 @@
 ---
+# SAMPLE TEMPLATE. Files in _drafts/ are never published.
+# Copy this file to _posts/YYYY-MM-DD-short-title.md to publish it.
 title: "Your post title"
-description: "One or two sentences shown on the blog list and in link previews."
-tags: [AI, Agentic AI]
+description: "One or two sentences. Shown under the title, on the blog list and in link previews."
+topic: thoughts        # one of: ai-and-technology, leadership, career, life, thoughts (the file names in _topics/)
+tags: [Example, Another tag]   # optional
+# cover: /assets/blog/my-photo.jpg      # optional picture at the top of the post
+# cover_alt: "What the picture shows"
+# cover_caption: "Optional caption"
 ---
 
-Start with the problem in one short paragraph: what you tried to build and why it was hard.
+Open with the moment, the question or the idea that made you want to write this. One short paragraph is enough.
+The first letter of the post is set as a large drop cap.
 
-## What I did
+## A heading for the next part
 
-Explain the approach. Code blocks are highlighted:
+Write in plain Markdown. Leave an empty line between paragraphs.
 
-```python
-def hello():
-    return "world"
-```
+- A list item
+- Another one
 
-## What I learned
+> A line you want readers to remember stands out like this.
 
-- A short, concrete lesson
-- Another one, with a number if you have it
+---
 
-> A quote or key takeaway stands out like this.
+A line with three dashes, like the one above, becomes a quiet section break.
+
+![What the picture shows](/assets/blog/example.jpg)
+*A caption in italics right under a picture shows as its caption.*
